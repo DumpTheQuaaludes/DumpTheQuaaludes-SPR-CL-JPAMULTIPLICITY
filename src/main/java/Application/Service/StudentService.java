@@ -57,8 +57,15 @@ public class StudentService {
      * @param studentId the id of a persisted student
      * @param classroom a persisted, existing classroom passed into this method
      */
-    public void assignClassroomToStudent(long studentId, Classroom classroom){
-
+    public void assignClassroomToStudent(long studentId, Classroom classroom)
+    {
+        Optional<Student> studentOptional = studentRepository.findById(studentId);
+        if(studentOptional.isPresent())
+        {
+            Student student = studentOptional.get();
+            student.setClassroom(classroom);
+            studentRepository.save(student);
+        }   
     }
 
     /**
