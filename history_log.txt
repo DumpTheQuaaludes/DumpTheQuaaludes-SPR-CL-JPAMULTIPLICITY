@@ -1,7 +1,7 @@
-commit f41831d47389c51ebd47663aaef0195db5876619
+commit aa7cfabe5f895bc0209c3851eaf6036bf17b6b55
 Author: DumpTheQuaaludes <DumpTheQuaaludes@github.com>
-Date:   Wed Nov 12 01:31:27 2025 +0000
+Date:   Wed Nov 12 01:37:12 2025 +0000
 
-    added method assignClassroomToStudent in StudentService
+    added method getClassroomOfStudent in StudentService
 
- 12 files changed, 9 insertions(+), 2 deletions(-)
+ 2 files changed, 15 insertions(+), 2 deletions(-)
