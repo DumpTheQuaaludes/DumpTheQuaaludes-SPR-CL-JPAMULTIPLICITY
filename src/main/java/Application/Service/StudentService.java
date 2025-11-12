@@ -50,7 +50,6 @@ public class StudentService {
     }
 
     /**
-     * TODO: Provided the Id of an already existing student entity, as well as an existing classroom entity,
      * assign the classroom to the student by manipulating the classroom field of the student. Don't forget to save
      * the changes made to your student entity via the studentRepository so that the update is sent to the database.
      *
@@ -74,7 +73,14 @@ public class StudentService {
      * @param studentId Id of a persisted, existing student entity
      * @return the Classroom of the student
      */
-    public Classroom getClassroomOfStudent(long studentId){
+    public Classroom getClassroomOfStudent(long studentId)
+    {
+        Optional<Student> studentOptional = studentRepository.findById(studentId);
+        if(studentOptional.isPresent())
+        {
+            Student student = studentOptional.get();
+            return student.getClassroom();
+        }
         return null;
     }
 
